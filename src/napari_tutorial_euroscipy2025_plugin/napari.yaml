@@ -5,4 +5,24 @@ visibility: public
 # see https://napari.org/stable/plugins/technical_references/manifest.html#fields for valid categories
 # categories: []
 contributions:
+
   commands:
+    - id: napari-tutorial-euroscipy2025-plugin.threshold_and_label_widget
+      title: Create Threshold and Label widget
+      python_name: napari_tutorial_euroscipy2025_plugin.tutorial_code:threshold_and_label
+    - id: napari-tutorial-euroscipy2025-plugin.watershed_widget
+      title: Create Watershed widget
+      python_name: napari_tutorial_euroscipy2025_plugin.tutorial_code:watershed
+
+  widgets:
+    - command: napari-tutorial-euroscipy2025-plugin.threshold_and_label_widget
+      display_name: Threshold and Label
+      autogenerate: true
+    - command: napari-tutorial-euroscipy2025-plugin.watershed_widget
+      display_name: Watershed
+      autogenerate: true
+
+  menus:
+    napari/layers/segment:
+      - command: napari-tutorial-euroscipy2025-plugin.threshold_and_label_widget
+      - command: napari-tutorial-euroscipy2025-plugin.watershed_widget
